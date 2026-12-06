@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vitalis · Walk through her day – prototype</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow:ital,wght@0,400;0,500;0,600;0,700;0,800;1,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip" href="#list-open">Skip the walk, show all aids as a list</a>
+
+  <header class="topbar">
+    <div class="bar">
+      <a class="brand" href="#" data-jump="0" aria-label="Vitalis, back to start">
+        <svg class="logo" viewBox="0 0 163 47" aria-hidden="true"><use href="#vitalis-logo"/></svg>
+        <span class="divider" aria-hidden="true"></span>
+        <span class="brand-sub">Family walk</span>
+      </a>
+      <nav class="top-actions" aria-label="Tools">
+        <button class="pill ghost" id="list-open" type="button">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01"/></svg>
+          <span>All aids as a list</span>
+        </button>
+        <button class="pill ghost" id="shortlist-open" type="button" aria-label="Your shortlist, 0 saved">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4z"/></svg>
+          <span class="hide-sm">Shortlist</span>
+          <span class="count" id="shortlist-count">0</span>
+        </button>
+        <button class="pill light" id="text-size" type="button" aria-pressed="false">
+          <span class="aa"><small>A</small>A</span><span class="hide-sm">Larger text</span>
+        </button>
+      </nav>
+    </div>
+    <svg class="wave" viewBox="0 0 1440 24" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0h1440v6C1080 26 360 26 0 8z"/></svg>
+  </header>
+
+  <!-- The walk: vertical scroll drives a horizontal journey -->
+  <main id="walk" class="walk" aria-label="A walk through her day">
+    <div class="stickyview">
+      <div class="sky-tint" id="sky-tint" aria-hidden="true"></div>
+      <div class="track" id="track"></div>
+
+      <!-- Resident + family member walking together -->
+      <div class="walkers" id="walkers" aria-hidden="true"></div>
+
+      <!-- Timeline / chapters -->
+      <nav class="timeline" aria-label="Moments of the day">
+        <div class="tl-line"><div class="tl-fill" id="tl-fill"></div></div>
+        <ol id="tl-stops"></ol>
+      </nav>
+
+      <div class="scroll-hint" id="scroll-hint" aria-hidden="true">
+        <span>Scroll to walk</span>
+        <svg viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6"/></svg>
+      </div>
+    </div>
+  </main>
+
+  <!-- Aid detail drawer -->
+  <div class="scrim" id="scrim" hidden></div>
+  <aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-title" hidden>
+    <button class="close" id="drawer-close" type="button" aria-label="Close">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+    <div class="drawer-body" id="drawer-body"></div>
+  </aside>
+
+  <!-- List view (plain alternative to the walk) -->
+  <div class="sheet" id="list-sheet" role="dialog" aria-modal="true" aria-labelledby="list-title" hidden>
+    <div class="sheet-inner">
+      <div class="sheet-head">
+        <div>
+          <p class="eyebrow">Same aids, no walking</p>
+          <h2 id="list-title">All aids as a list</h2>
+        </div>
+        <button class="close static" type="button" data-close-sheet aria-label="Close list">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+      </div>
+      <div id="list-body"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <symbol id="vitalis-logo" viewBox="0 0 163 47">
+        <path fill="currentColor" fill-rule="evenodd" clip-rule="evenodd" d="M33.621 9.043c0-3.289-2.676-5.968-5.96-5.968s-5.958 2.68-5.958 5.968 2.675 5.968 5.959 5.968 5.959-2.68 5.959-5.968m-14.988 0C18.633 4.045 22.67 0 27.662 0c4.982 0 9.029 4.045 9.029 9.043s-4.039 9.042-9.03 9.042-9.028-4.044-9.028-9.042m73.464 5.516h-5.705V10.16h5.705zm0 20.46h-5.705V16.968h5.705zm-8.2-18.052L77.502 34.42a.91.91 0 0 1-.853.6H73.57a.9.9 0 0 1-.853-.6l-6.403-17.453h5.278c.394 0 .747.255.87.633l2.487 7.802c.058.172.296.172.345 0L77.75 17.6a.92.92 0 0 1 .87-.64h5.278zm18.739 18.053h2.848v-5.705h-1.806c-.763 0-1.149-.387-1.149-1.151v-6.799h2.955v-4.39h-2.955v-4.611h-5.704v4.611h-1.708v4.39h1.707v8.122c0 1.464.485 2.746 1.462 3.864.976 1.11 2.429 1.669 4.35 1.669m33.055 0h-3.029c-1.929 0-3.374-.56-4.351-1.67-.976-1.117-1.461-2.4-1.461-3.863V10.17h5.705v17.995c0 .764.386 1.15 1.149 1.15h1.987zm3.086-20.461h5.705V10.16h-5.705zm0 20.46h5.705V16.968h-5.705zm-14.898 0h-5.557v-1.578c-.599.6-1.215 1.036-1.822 1.307-.616.263-1.396.403-2.348.403-1.88 0-3.373-.559-4.49-1.669-1.092-1.093-1.633-2.556-1.633-4.39 0-1.528.541-2.819 1.633-3.863s2.701-1.57 4.835-1.57h3.685v-.485c0-.839-.221-1.43-.665-1.792-.443-.362-1.157-.543-2.158-.543-.846 0-1.634.271-2.356.806a.92.92 0 0 1-1.198-.074l-2.947-2.951c.952-.954 1.921-1.62 2.922-2.006.993-.387 2.282-.576 3.858-.576 5.491 0 8.241 2.261 8.241 6.79zm-5.697-7.077v-.485h-2.717c-1.321 0-1.986.51-1.986 1.529 0 .468.172.838.525 1.118q.517.42 1.527.419c.854 0 1.543-.222 2.052-.666.402-.37.599-1.011.599-1.915m42.396 5.64c1.535-1.07 2.298-2.648 2.298-4.736 0-1.578-.476-2.877-1.42-3.913-.944-1.02-2.347-1.62-4.227-1.808l-2.889-.28c-.813-.09-1.215-.444-1.215-1.044q-.002-.384.451-.732c.304-.23.772-.345 1.396-.345 1.502 0 2.643.23 3.423.699a.91.91 0 0 0 1.108-.148l2.946-2.951c-1.526-1.538-3.989-2.302-7.371-2.302-2.019 0-3.767.543-5.236 1.636-1.470 1.093-2.209 2.614-2.209 4.562 0 3.272 1.806 5.089 5.426 5.434l2.889.28q1.355.136 1.355 1.183c0 .436-.255.748-.78.938-.517.189-1.067.279-1.65.279-1.65 0-2.979-.354-3.981-1.077a.91.91 0 0 0-1.165.107l-3.095 3.1a8.4 8.4 0 0 0 2.692 1.849c.985.419 1.855.666 2.594.748q1.11.123 2.848.123 3.522 0 5.812-1.603M52.114 20.066a10.46 10.46 0 0 0-7.47-3.091c-2.831 0-5.54 1.183-7.543 3.190l-8.660 8.672a1.1 1.1 0 0 1-1.550 0l-8.767-8.771c-4.112-4.12-10.802-4.12-14.915 0L0 23.273l9.579 9.593 10.622 10.637a10.46 10.46 0 0 0 7.46 3.091c2.816 0 5.468-1.101 7.462-3.090l20.2-20.231zm-46.738 2.17c2.914-2.919 7.659-2.919 10.58 0l9.539 9.552-.952.954c-1.445 1.446-3.407 2.301-5.450 2.277a7.43 7.43 0 0 1-5.221-2.195l-9.538-9.553zM32.948 41.34a7.43 7.43 0 0 1-5.286 2.195 7.43 7.43 0 0 1-5.286-2.195l-3.243-3.247h.033c2.816 0 5.467-1.101 7.453-3.090l12.657-12.677c1.445-1.447 3.407-2.302 5.450-2.277a7.4 7.4 0 0 1 5.213 2.195l1.042 1.044z"/>
+      </symbol>
+    </defs>
+  </svg>
+
+  <script src="data.js"></script>
+  <script src="scenes.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
